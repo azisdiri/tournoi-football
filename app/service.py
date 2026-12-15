@@ -112,6 +112,12 @@ class Service:
                 f"{demande.arbitre} n'a pas arbitré le match {match.id} : "
                 "un arbitre saisit seulement le match qu'il a arbitré (RM-21).")
 
+        # 3. Jour du match ? (RM-21)
+        if match.date != self.aujourdhui():
+            raise RegleNonRespectee(
+                f"Le match {match.id} a lieu le {match.date} : "
+                "le score se saisit le jour même (RM-21).")
+
         # 5. Enregistrer le résultat
         return self.depot.enregistrer_resultat(Resultat(
             match=match.id, buts_equipe1=demande.buts_equipe1,
