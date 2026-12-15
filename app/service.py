@@ -118,6 +118,12 @@ class Service:
                 f"Le match {match.id} a lieu le {match.date} : "
                 "le score se saisit le jour même (RM-21).")
 
+        # 4. Résultat déjà saisi ? (RM-22)
+        if self.depot.lire_resultat(match.id) is not None:
+            raise Conflit(
+                f"Un résultat est déjà saisi pour le match {match.id} : "
+                "seul le responsable du tournoi peut le corriger (RM-22).")
+
         # 5. Enregistrer le résultat
         return self.depot.enregistrer_resultat(Resultat(
             match=match.id, buts_equipe1=demande.buts_equipe1,
