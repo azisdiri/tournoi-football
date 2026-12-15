@@ -106,6 +106,24 @@ class Service:
         if match is None:
             raise RegleNonRespectee(f"Le match {demande.match} n'existe pas.")
 
+        # 3. Bon arbitre ? (RM-21)
+        if match.arbitre != demande.arbitre:
+            raise RegleNonRespectee(
+                f"{demande.arbitre} n'a pas arbitré le match {match.id} : "
+                "un arbitre saisit seulement le match qu'il a arbitré (RM-21).")
+
+        # 3. Jour du match ? (RM-21)
+        if match.date != self.aujourdhui():
+            raise RegleNonRespectee(
+                f"Le match {match.id} a lieu le {match.date} : "
+                "le score se saisit le jour même (RM-21).")
+
+        # 4. Résultat déjà saisi ? (RM-22)
+        if self.depot.lire_resultat(match.id) is not None:
+            raise Conflit(
+                f"Un résultat est déjà saisi pour le match {match.id} : "
+                "seul le responsable du tournoi peut le corriger (RM-22).")
+
         # 5. Enregistrer le résultat
         return self.depot.enregistrer_resultat(Resultat(
             match=match.id, buts_equipe1=demande.buts_equipe1,
