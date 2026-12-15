@@ -3,7 +3,7 @@
 | ID    | Titre                                      | Exigences                                   | Priorité | Prêt ? |
 |-------|--------------------------------------------|---------------------------------------------|----------|--------|
 | US-01 | Consulter le classement d'une poule        | REQ-F-02, REQ-F-03                          | Must     | Oui    |
-| US-02 | Saisir le score d'un match                 | REQ-F-01a                                   | Must     | Non    |
+| US-02 | Saisir le score d'un match                 | REQ-F-01a                                   | Must     | Oui    |
 | US-03 | Saisir les joueurs alignés d'un match      | REQ-F-01b, REQ-F-12                         | Must     | Non    |
 | US-04 | Saisir les cartons d'un match              | REQ-F-01c, REQ-F-14                         | Must     | Non    |
 | US-05 | Enregistrer un forfait                     | REQ-F-11, REQ-F-13                          | Must     | Non    |

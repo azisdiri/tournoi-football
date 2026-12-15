@@ -22,9 +22,9 @@ Situation de départ : poule 1 (A, B, C, D), le jour du match est le 5 décembre
 | 10 | Arbitre 2 saisit −1–0 pour P1-A-B (mauvais arbitre **et** score invalide) | Refusée pour score invalide | Ordre du diagramme : buts avant arbitre | 400 |
 
 ## Critères d'acceptation
-- [ ] Étant donné que l'arbitre 1 a arbitré P1-A-B le jour même, quand il saisit 2–1, alors la saisie est confirmée et le classement de la poule 1 donne A 3 points avec +1 de différence, B 0 point avec −1 (exemple 1 + US-01).
-- [ ] Étant donné que P1-A-B a été arbitré par l'arbitre 1, quand l'arbitre 2 saisit le score, alors la saisie est refusée avec un message qui cite RM-21 (exemple 4).
-- [ ] Étant donné que P1-C-D a déjà un résultat, quand l'arbitre 2 saisit un autre score, alors la saisie est refusée avec un message qui cite RM-22 et le résultat reste 1–0 (exemple 7).
+- [x] Étant donné que l'arbitre 1 a arbitré P1-A-B le jour même, quand il saisit 2–1, alors la saisie est confirmée et le classement de la poule 1 donne A 3 points avec +1 de différence, B 0 point avec −1 (exemple 1 + US-01).
+- [x] Étant donné que P1-A-B a été arbitré par l'arbitre 1, quand l'arbitre 2 saisit le score, alors la saisie est refusée avec un message qui cite RM-21 (exemple 4).
+- [x] Étant donné que P1-C-D a déjà un résultat, quand l'arbitre 2 saisit un autre score, alors la saisie est refusée avec un message qui cite RM-22 et le résultat reste 1–0 (exemple 7).
 
 ## Questions ouvertes
 - Comment un arbitre est-il identifié, et désigné pour un match ? Hypothèse : le nom de l'arbitre est dans la demande, et le responsable le désigne en programmant le match.
