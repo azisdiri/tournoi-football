@@ -106,6 +106,12 @@ class Service:
         if match is None:
             raise RegleNonRespectee(f"Le match {demande.match} n'existe pas.")
 
+        # 3. Bon arbitre ? (RM-21)
+        if match.arbitre != demande.arbitre:
+            raise RegleNonRespectee(
+                f"{demande.arbitre} n'a pas arbitré le match {match.id} : "
+                "un arbitre saisit seulement le match qu'il a arbitré (RM-21).")
+
         # 5. Enregistrer le résultat
         return self.depot.enregistrer_resultat(Resultat(
             match=match.id, buts_equipe1=demande.buts_equipe1,
